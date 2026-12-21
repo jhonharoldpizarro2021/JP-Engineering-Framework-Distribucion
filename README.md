@@ -1,7 +1,7 @@
 # JP Engineering Framework · Distribución
 
-**RC11 cifrada, prueba de Windows x64.** Este ejecutable arranca el mismo menú de
-la RC11 de JPEF. Requiere Git for Windows y Docker Desktop con contenedores Linux.
+**RC12 cifrada, Windows x64.** Este ejecutable arranca el mismo menú de
+la RC12 de JPEF. Requiere Git for Windows y Docker Desktop con contenedores Linux.
 No hace falta Go, GitHub CLI, un servidor de licencias ni un ZIP.
 
 ## Prueba desde cero
@@ -28,9 +28,15 @@ nombre nuevo para evitar reutilizar recursos Docker de pruebas anteriores.
 Este repo no contiene las llaves del propietario, el emisor ni archivos de código
 en claro. El paquete cifrado está dentro del ejecutable; una licencia habilita su
 apertura local. El vencimiento no elimina copias efectuadas antes. Los avisos
-originales de la RC11, incluida su licencia, se conservan dentro del paquete.
+originales de la RC12, incluida su licencia, se conservan dentro del paquete.
 El binario de prueba no tiene firma Authenticode.
 
 Pruebas realizadas: licencia válida, vencida, ausente y alterada; contenido
 cifrado alterado y menú con Docker simulado. La validación real en Windows con
 Docker Desktop sigue pendiente.
+
+### RC12
+
+Los sitios nuevos de WordPress y WooCommerce exponen su código editable en la carpeta app/ de cada entorno. La base y la caché siguen en Docker. Incluye los validadores HTTP requeridos por los instaladores. Los proyectos ya creados no se convierten ni se borran.
+
+Fuente: revisión privada `0c8a3acac411c7fa5654459dcd6f17b814a8477d`.
