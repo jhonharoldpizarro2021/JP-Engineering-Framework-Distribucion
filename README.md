@@ -1,37 +1,36 @@
 # JP Engineering Framework · Distribución
 
-Piloto **2.1.0-alpha.1**, Windows x64. Crea una demo navegable de PHP con Apache. No incluye los generadores de WordPress, WooCommerce, Laravel ni Bagisto.
+**RC11 cifrada, prueba de Windows x64.** Este ejecutable arranca el mismo menú de
+la RC11 de JPEF. Requiere Git for Windows y Docker Desktop con contenedores Linux.
+No hace falta Go, GitHub CLI, un servidor de licencias ni un ZIP.
 
-## Primera prueba en Windows, desde Git Bash
+## Prueba desde cero
 
-Abre Docker Desktop con contenedores Linux. Para un clon nuevo en la estación de pruebas, pega esta línea desde cualquier carpeta. El destino será `D:\Road_to_Software_Architect_2030\JP-Engineering-Framework-Distribucion`, **al lado de** `JPEF-pruebas`, no dentro:
-
-```bash
-cd /d/Road_to_Software_Architect_2030 && git clone https://github.com/jhonharoldpizarro2021/JP-Engineering-Framework-Distribucion.git JP-Engineering-Framework-Distribucion && cd JP-Engineering-Framework-Distribucion && ./jpef.exe
-```
-
-En otro computador, reemplaza únicamente `/d/Road_to_Software_Architect_2030` por la ruta de una carpeta de trabajo que ya exista y que no esté dentro de otro repo.
-
-Abre la URL que imprime la consola. Verifica **Inicio**, **Datos demo** y **Guía**. Los entornos quedan en `entornos/`, dentro del clon.
-
-## Si el clon quedó dentro de JPEF-pruebas
-
-**Solo si todavía no ejecutaste el piloto** y no existe una copia al lado de `JPEF-pruebas`, mueve el clon sin descargarlo otra vez y arranca:
+En Git Bash, desde la carpeta de trabajo elegida, con Docker Desktop abierto:
 
 ```bash
-cd /d/Road_to_Software_Architect_2030 && test ! -e JP-Engineering-Framework-Distribucion && mv JPEF-pruebas/JP-Engineering-Framework-Distribucion . && cd JP-Engineering-Framework-Distribucion && ./jpef.exe
+git clone https://github.com/jhonharoldpizarro2021/JP-Engineering-Framework-Distribucion.git JP-Engineering-Framework && cd JP-Engineering-Framework && ./jpef.exe
 ```
 
-Si ya ejecutaste el piloto en la ubicación original, no muevas esa carpeta: Docker puede depender de esa ruta. Para probar desde la ubicación correcta sin tocar la anterior, usa el comando de clon nuevo de la sección anterior.
-
-## Si el clon ya está en la ruta correcta
-
-Pega esta línea para crear un entorno nuevo sin sobreescribir el primero. Si la versión oficial no cambió, el generador debe indicar que reutilizó la base:
+Para la estación de pruebas de Jhon, con carpeta nueva en cada intento:
 
 ```bash
-cd /d/Road_to_Software_Architect_2030/JP-Engineering-Framework-Distribucion && ./jpef.exe -proyecto "demo-php-$(date +%Y%m%d-%H%M%S)"
+cd /d/Road_to_Software_Architect_2030 && destino="JP-Engineering-Framework-Distribucion-CEO-$(date +%Y%m%d-%H%M%S)" && git clone https://github.com/jhonharoldpizarro2021/JP-Engineering-Framework-Distribucion.git "$destino" && cd "$destino" && ./jpef.exe
 ```
 
-El repositorio incluye el binario y la licencia de prueba. No requiere ZIP, compilador, GitHub CLI ni credenciales de GitHub. La licencia de prueba vence el **28 de diciembre de 2026 a las 15:08 de Colombia (20:08:17 UTC)**. No es una licencia de producción.
+El ejecutable usa automáticamente `jpef.lic` junto a él. La licencia de
+evaluación dura **20 minutos desde que se emite**, no desde la clonación. Si ya
+venció, se necesita una licencia vigente del propietario. Crea un entorno con un
+nombre nuevo para evitar reutilizar recursos Docker de pruebas anteriores.
 
-© 2026 Jhon Harold Pizarro. Se autoriza ejecutar este binario para evaluar la demo. La distribución binaria de este módulo Go se ofrece bajo términos separados de la GPL del framework original. No contiene el código fuente ni la clave privada de firma. El binario piloto no tiene firma Authenticode.
+## Alcance
+
+Este repo no contiene las llaves del propietario, el emisor ni archivos de código
+en claro. El paquete cifrado está dentro del ejecutable; una licencia habilita su
+apertura local. El vencimiento no elimina copias efectuadas antes. Los avisos
+originales de la RC11, incluida su licencia, se conservan dentro del paquete.
+El binario de prueba no tiene firma Authenticode.
+
+Pruebas realizadas: licencia válida, vencida, ausente y alterada; contenido
+cifrado alterado y menú con Docker simulado. La validación real en Windows con
+Docker Desktop sigue pendiente.
